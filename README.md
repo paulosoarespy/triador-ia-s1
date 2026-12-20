@@ -112,43 +112,6 @@ Uma stack possível para essa versão:
 | Qualidade | conjunto de pedidos rotulados (evals) | mede o acerto da extração fato a fato |
 | Entrega | Docker + GitHub Actions | empacota, testa e publica |
 
-## Rodar localmente
-
-```bash
-npm install
-npm run dev     # abre em http://localhost:5173/triador-ia-s1/
-npm test        # testes do motor e dos casos (Vitest)
-npm run build
-```
-
-A interface usa Tailwind CSS e componentes no padrão do [shadcn/ui](https://ui.shadcn.com), montados sobre o [Base UI](https://base-ui.com), que cuida da acessibilidade da barra de progresso e do seletor Verdadeiro, Falso e Não sei. As variantes usam cva e clsx, os ícones são do [Lucide](https://lucide.dev) e a fonte é a Geist. A cor primária é o verde da UFTM, `#007843`. A fonte vai junto no pacote, então funciona sem internet.
-
-```
-src/
-  engine.ts               base de regras e motor de inferência
-  questions.ts            as 6 perguntas e o texto de ajuda de cada uma
-  styles.css              Tailwind e as cores do tema
-  components/ui/          componentes no padrão do shadcn/ui, sobre o Base UI
-  lib/utils.ts            função cn(), usada pelos componentes
-  prototipo/
-    main.tsx              ponto de entrada
-    Moldura.tsx           topo, rodapé e o botão de voltar ao início
-    Prototipo.tsx         tela inicial
-    Questionario.tsx      as perguntas, uma por tela
-    Veredito.tsx          veredito, respostas e regras na ordem
-    teclado.ts            regras dos atalhos de teclado
-  simulacao/
-    casos.ts              os dois casos dos slides, como pedido em texto
-    Simulacao.tsx         a simulação com LLM
-tests/
-  engine.test.ts          lógica de Kleene, R1 a R6 e os casos do trabalho
-  casos.test.ts           os casos da simulação batem com os slides
-public/
-  slides.pdf              os slides apresentados
-```
-
-A cada push na `main`, o workflow em `.github/workflows/deploy.yml` roda os testes, gera o build e publica no GitHub Pages.
-
 ## Uso de IA no desenvolvimento
 
 IA foi usada no desenvolvimento, da criação do protótipo aos refinamentos da interface com componentes do [shadcn/ui](https://ui.shadcn.com).
